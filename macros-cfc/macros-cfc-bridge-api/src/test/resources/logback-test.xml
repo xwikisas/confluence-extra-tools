@@ -1,0 +1,17 @@
+<!--
+ * A test-scoped logback configuration (picked up before any logback.xml): the macro logs a warning on purpose when
+ * the import parameter is rejected for security reasons and one of the tests exercises exactly that, so the logger
+ * of the macros of this module is silently turned off (like a mocked logger) to keep the test console clean (the
+ * XWiki test framework fails tests that output something on the console).
+-->
+<configuration>
+  <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <root level="warn">
+    <appender-ref ref="console"/>
+  </root>
+  <logger name="com.xwiki.confluenceextra.macros.internal" level="OFF"/>
+</configuration>

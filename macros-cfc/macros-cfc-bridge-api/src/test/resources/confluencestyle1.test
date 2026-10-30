@@ -1,0 +1,23 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.1
+.#-----------------------------------------------------
+{{confluence_style}}
+p{
+  background-color: yellow;
+}
+{{/confluence_style}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [] [p{
+  background-color: yellow;
+}]
+onRawText [<style>p{
+  background-color: yellow;
+}</style>] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [] [p{
+  background-color: yellow;
+}]
+endDocument

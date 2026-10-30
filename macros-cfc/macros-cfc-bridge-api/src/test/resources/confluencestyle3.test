@@ -1,0 +1,19 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.1
+.#-----------------------------------------------------
+{{confluence_style}}
+</style>
+<script>alert(1)</script>
+{{/confluence_style}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [] [</style>
+<script>alert(1)</script>]
+onRawText [<style><\/style>
+<script>alert(1)<\/script></style>] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [] [</style>
+<script>alert(1)</script>]
+endDocument
