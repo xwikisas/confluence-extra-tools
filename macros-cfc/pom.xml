@@ -31,6 +31,7 @@
   <description>Main module dedicated for handling the Content Formatting for Confluence macros</description>
   <modules>
     <module>macros-cfc-bridge-ui</module>
+    <module>macros-cfc-bridge-api</module>
     <module>macros-cfc-converter</module>
   </modules>
 </project>

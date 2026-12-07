@@ -1,0 +1,17 @@
+.runTransformations
+.#------------------------------------------------------------------------------
+.input|xwiki/2.1
+.# Verify that characters needing HTML attribute escaping cannot be injected either: a trusted URL
+.# containing an ampersand in the query string must have it escaped in the generated href attribute,
+.# otherwise it would create an ambiguous ampersand (e.g. [&sect=2] being rendered as [§=2] by HTML
+.# parsers or being an invalid entity reference for XML parsers instead of the intended query parameter).
+.#------------------------------------------------------------------------------
+{{confluence_style import="https://example.org/sheet.css?lang=fr&sect=2" /}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [import=https://example.org/sheet.css?lang=fr&sect=2]
+onRawText [<link rel="stylesheet" href="https://example.org/sheet.css?lang=fr&#38;sect=2" />] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [import=https://example.org/sheet.css?lang=fr&sect=2]
+endDocument

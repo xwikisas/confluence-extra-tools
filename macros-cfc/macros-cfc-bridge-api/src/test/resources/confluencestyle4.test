@@ -1,0 +1,13 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.1
+.#-----------------------------------------------------
+{{confluence_style import="https://example.org/sheet.css" /}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [import=https://example.org/sheet.css]
+onRawText [<link rel="stylesheet" href="https://example.org/sheet.css" />] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [import=https://example.org/sheet.css]
+endDocument

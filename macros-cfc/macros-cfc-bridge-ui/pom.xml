@@ -28,12 +28,12 @@
   <artifactId>macros-cfc-macros</artifactId>
   <packaging>xar</packaging>
   <name>Confluence extra tools - Macros - CFC - Bridge UI</name>
-  <description>Bridges for Content Formatting for Confluence</description>
+  <description>Bridges UI for Content Formatting for Confluence</description>
   <dependencies>
     <dependency>
-      <groupId>org.xwiki.rendering</groupId>
-      <artifactId>xwiki-rendering-macro-html</artifactId>
-      <version>${rendering.version}</version>
+      <groupId>com.xwiki.confluenceextra</groupId>
+      <artifactId>macros-cfc-bridge-api</artifactId>
+      <version>${project.version}</version>
     </dependency>
   </dependencies>
 </project>

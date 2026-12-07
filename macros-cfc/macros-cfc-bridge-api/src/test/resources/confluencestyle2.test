@@ -1,0 +1,23 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.1
+.#-----------------------------------------------------
+{{confluence_style}}
+div > p {
+  color: red;
+}
+{{/confluence_style}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [] [div > p {
+  color: red;
+}]
+onRawText [<style>div > p {
+  color: red;
+}</style>] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [] [div > p {
+  color: red;
+}]
+endDocument

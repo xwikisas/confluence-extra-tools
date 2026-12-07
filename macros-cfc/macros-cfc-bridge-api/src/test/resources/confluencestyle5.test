@@ -1,0 +1,13 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.1
+.#-----------------------------------------------------
+{{confluence_style import="/xwiki/bin/view/Main/WebHome" /}}
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginMacroMarkerStandalone [confluence_style] [import=/xwiki/bin/view/Main/WebHome]
+onRawText [<link rel="stylesheet" href="/xwiki/bin/view/Main/WebHome" />] [html/5.0]
+endMacroMarkerStandalone [confluence_style] [import=/xwiki/bin/view/Main/WebHome]
+endDocument
